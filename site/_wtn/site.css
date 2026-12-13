@@ -116,6 +116,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   border-radius: .1rem;
 }
 
+.site-header .press-mark {
+  width: clamp(3.625rem, 6vw, 5.25rem);
+  height: auto;
+}
+
 .appearance-toggle {
   display: grid;
   place-items: center;
