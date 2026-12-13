@@ -23,4 +23,4 @@ A companion for reading Genesis passage by passage, with some of the language, s
 - [Hardback](https://www.amazon.com/dp/B0HNTRXTLP)
 - [Kindle](https://www.amazon.com/dp/B0HNR3B4MB)
 
-[The Root Enterprise directory](https://thedynamiclinker.github.io/) · [The Dynamic Linker](https://thedynamiclinker.com/) · [Write to us](mailto:root@thedynamiclinker.com)
+[The Root Enterprise directory](https://thedynamiclinker.com/#organizations) · [The Dynamic Linker](https://thedynamiclinker.com/) · [Write to us](mailto:root@thedynamiclinker.com)
