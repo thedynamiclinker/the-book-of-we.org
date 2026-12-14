@@ -20,8 +20,8 @@ with `pdftoppm -x 1500 -y 85 -W 1216 -H 1618 -singlefile -jpeg` from
 `01-genesis-cover-hardcover-8.25x11-final.pdf` in the publishing archive.
 
 Lead the single-column Tooby section with “A Modern Day Tyndale.” and
-the smaller “(Don't kill us.)” underneath. Set the full excerpt in larger
-reading type. Give Tyndale's inset slightly larger upright type and give
+the smaller “Don't kill us.” underneath. Set the full excerpt in larger
+reading type. Give Tyndale's inset slightly larger italic type and give
 the Tooby attribution enough size to read easily.
 
 Render full-page WebPs from the We The Nameless Obsidian vault. Use the
@@ -37,8 +37,11 @@ pages, both Authors pages, then The Primeval Sources and The Primary
 Sources. Show the pairs side by side on wide screens and singly on phones.
 Open each image in the viewer on click. Keep the front-matter images free
 of arrow overlays. The dark commentary shows Master pages 42, 105,
-136–137, and 207 in manuscript order. Mark the Genesis 15 continuation
-`data-master-only` so it appears only in 月 and 曰.
+136–137, and 207 in manuscript order. Crop the dark Genesis 15 example to
+verse 15:12 and its commentary, then show the opening of 15:13 through
+“And He says to Abe,” and the five footnotes as separate images. Set the
+first crop's path and height on the link. Mark the continuation and
+footnotes `data-master-only` so they appear only in 月 and 曰.
 Keep the scholarship section and source notes in an HTML comment. Let
 “Anybody else get stuck?” follow the gallery and lead into “No matter what
 you believe, We will make you love this book.”
@@ -58,6 +61,9 @@ list with “Coming Soon: I & II Samuel.” and Jason's announcement on the
 left. Build its cover with `make samuel-kdp-hardcover-build
 PRINT_PROCESSING=original` in `we-the-nameless`. Render the hardcover's
 front panel from the generated wrap PDF.
+
+In the homepage footer, put Write to us before The Dynamic Linker.
+Reveal the email address directly below Write to us on click.
 
 ## Hosting
 

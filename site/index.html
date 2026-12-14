@@ -13,8 +13,8 @@
   <link rel="icon" type="image/png" href="/_wtn/we.png">
   <script src="/assets/root-theme/theme.js?v=speech-art"></script>
   <link rel="stylesheet" href="/assets/root-theme/theme.css?v=speech-art">
-  <link rel="stylesheet" href="/_wtn/site.css?v=commentary-hierarchy">
-  <script defer src="/_wtn/page-viewer.js?v=manuscript-editions"></script>
+  <link rel="stylesheet" href="/_wtn/site.css?v=contact-reveal">
+  <script defer src="/_wtn/page-viewer.js?v=genesis-excerpts"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
       <div class="shell tooby-feature">
         <header class="tooby-heading">
           <h2 id="tooby-title">A Modern Day Tyndale.</h2>
-          <p>(Don't kill us.)</p>
+          <p>Don't kill us.</p>
         </header>
         <figure>
           <blockquote>
@@ -214,13 +214,18 @@
         <article class="featured-note">
           <div class="featured-note-pages">
             <figure class="sample-page">
-              <a class="page-link" href="/_wtn/pages/genesis-15.webp" data-page-order="11" data-page="Genesis 15:12–14 · A big dark terror">
+              <a class="page-link" href="/_wtn/pages/genesis-15.webp" data-master-src="/_wtn/pages/master/genesis-15-12.webp" data-master-height="656" data-page-order="11" data-page="Genesis 15:12–14 · A big dark terror">
                 <img src="/_wtn/pages/genesis-15.webp" width="1120" height="1600" loading="lazy" alt="Genesis 15 and the commentary asking whether the terror is YHWH">
               </a>
             </figure>
             <figure class="sample-page" data-master-only hidden>
-              <a class="page-link" href="/_wtn/pages/master/genesis-15-continuation.webp" data-page-order="12" data-page="Genesis 15:13–15 · A big dark terror, continued">
-                <img src="/_wtn/pages/master/genesis-15-continuation.webp" width="1120" height="2349" loading="lazy" alt="Genesis 15:13–15, continuing God’s answer to Abram on the next page">
+              <a class="page-link" href="/_wtn/pages/master/genesis-15-13.webp" data-page-order="12" data-page="Genesis 15:13 · And He says to Abe">
+                <img src="/_wtn/pages/master/genesis-15-13.webp" width="1120" height="647" loading="lazy" alt="The opening of Genesis 15:13, ending with ‘And He says to Abe,’ and a footnote marker">
+              </a>
+            </figure>
+            <figure class="sample-page" data-master-only hidden>
+              <a class="page-link" href="/_wtn/pages/master/genesis-15-footnotes.webp" data-page-order="13" data-page="Genesis 15:13 · Footnotes">
+                <img src="/_wtn/pages/master/genesis-15-footnotes.webp" width="554" height="189" loading="lazy" alt="Five footnotes for Genesis 15:13, beginning with ‘God I love this book.’ in red">
               </a>
             </figure>
           </div>
@@ -248,7 +253,7 @@
             <figcaption><strong>Hang on, bricks</strong><span>Genesis 11:3–4</span><q>Wait, I’m not done talking about bricks.</q></figcaption>
           </figure>
           <figure class="sample-page">
-            <a class="page-link" href="/_wtn/pages/genesis-22.webp" data-page-order="13" data-page="Genesis 22:2 · The Yellohist">
+            <a class="page-link" href="/_wtn/pages/genesis-22.webp" data-page-order="14" data-page="Genesis 22:2 · The Yellohist">
               <img src="/_wtn/pages/genesis-22.webp" width="1120" height="1600" loading="lazy" alt="A page of Midrash from Genesis 22:2, where God explains the Elohist to Abe in dialogue">
             </a>
             <figcaption><strong>The Yellohist</strong><span>Genesis 22:2</span><q>The bible Abe, for God’s sake.</q></figcaption>
@@ -298,13 +303,15 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <a class="wordmark" href="/"><img class="press-mark" src="/_wtn/we.png" width="460" height="460" alt="">We The Nameless</a>
-      <nav aria-label="Footer navigation">
-        <a id="repositories" href="https://github.com/the-book-of-we/we-the-nameless">Project source</a>
-        <a href="#john-tooby">John Tooby</a>
+      <nav aria-label="Footer navigation" id="repositories">
         <a href="/notes/the-book/">The Problem</a>
-        <a href="https://the-book-of-us.org/">The Book of Us</a>
-        <a class="publisher" href="https://thedynamiclinker.com/"><img class="press-mark" src="/_wtn/ld.png" width="256" height="256" alt="">The Dynamic Linker</a>
-        <a href="mailto:root@thedynamiclinker.com">Write to us</a>
+        <div class="footer-publisher-links">
+          <div class="footer-contact">
+            <button type="button" id="contact-toggle" aria-controls="contact-address" aria-expanded="false" hidden>Write to us</button>
+            <span id="contact-address">root@thedynamiclinker.com</span>
+          </div>
+          <a class="publisher" href="https://thedynamiclinker.com/"><img class="press-mark" src="/_wtn/ld.png" width="256" height="256" alt="">The Dynamic Linker</a>
+        </div>
       </nav>
     </div>
   </footer>
@@ -321,5 +328,15 @@
     </header>
     <img data-page-image width="1120" height="1600" alt="">
   </dialog>
+  <script>
+    const contactToggle = document.getElementById('contact-toggle');
+    const contactAddress = document.getElementById('contact-address');
+    contactAddress.hidden = true;
+    contactToggle.hidden = false;
+    contactToggle.addEventListener('click', () => {
+      contactAddress.hidden = !contactAddress.hidden;
+      contactToggle.setAttribute('aria-expanded', String(!contactAddress.hidden));
+    });
+  </script>
 </body>
 </html>

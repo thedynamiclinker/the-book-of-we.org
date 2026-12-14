@@ -9,16 +9,17 @@ function followManuscriptAppearance(refreshViewer) {
     const thumbnail = link.querySelector('img');
     const light = link.getAttribute('href');
     const filename = light.split('/').pop();
-    const dark = `/_wtn/pages/master/${filename}`;
-    return { link, thumbnail, light, dark, lightHeight: thumbnail.getAttribute('height') };
+    const dark = link.dataset.masterSrc || `/_wtn/pages/master/${filename}`;
+    const darkHeight = link.dataset.masterHeight || manuscript.dataset.masterHeight;
+    return { link, thumbnail, light, dark, lightHeight: thumbnail.getAttribute('height'), darkHeight };
   });
 
   function update() {
     const useMaster = ['dev', 'yue'].includes(root.dataset.appearance);
-    for (const { link, thumbnail, light, dark, lightHeight } of pages) {
+    for (const { link, thumbnail, light, dark, lightHeight, darkHeight } of pages) {
       const path = useMaster ? dark : light;
       if (link.getAttribute('href') === path) continue;
-      thumbnail.setAttribute('height', useMaster ? manuscript.dataset.masterHeight : lightHeight);
+      thumbnail.setAttribute('height', useMaster ? darkHeight : lightHeight);
       thumbnail.src = path;
       link.href = path;
     }

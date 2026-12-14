@@ -150,6 +150,7 @@ p + p { margin-top: 1rem; }
   border-inline-start: 1px solid var(--rust);
   font-family: var(--display);
   font-size: 1.15em;
+  font-style: italic;
   font-weight: var(--root-heading-weight);
 }
 
@@ -389,6 +390,13 @@ body:has(.page-viewer[open]) { overflow: hidden; }
 .samuel-copy p { font-size: clamp(1.06rem, 1.8vw, 1.2rem); }
 
 .site-footer { padding-block: 1.65rem; border-top: 1px solid var(--line); }
+.footer-inner nav { align-items: flex-start; }
+.footer-publisher-links { display: flex; gap: inherit; align-items: flex-start; max-inline-size: 100%; }
+.footer-publisher-links .publisher { flex: none; }
+.footer-contact { display: grid; justify-items: start; min-inline-size: 0; color: var(--muted); font-size: .9rem; }
+.footer-contact button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.footer-contact button:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.footer-contact span { overflow-wrap: anywhere; }
 .publisher { display: inline-flex; align-items: center; gap: .45rem; }
 .publisher .press-mark { width: 1.35rem; height: 1.35rem; }
 
