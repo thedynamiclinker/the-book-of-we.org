@@ -347,8 +347,6 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   border-block-start: 1px solid var(--line);
 }
 
-.book-end-section h2 + p { margin-block-start: .85rem; font-size: 1.06rem; }
-
 .volume-list {
   max-inline-size: 34rem;
   margin-block: clamp(1.15rem, 2.5vw, 1.8rem) 0;
@@ -360,6 +358,18 @@ body:has(.page-viewer[open]) { overflow: hidden; }
 }
 
 .volume-list li { break-inside: avoid; }
+
+.samuel-announcement h2 {
+  font-size: clamp(2rem, 4.35vw, 4.6rem);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.samuel-announcement p {
+  max-inline-size: 58ch;
+  margin: .85rem auto 0;
+  font-size: clamp(1.06rem, 1.8vw, 1.2rem);
+}
 
 .site-footer { padding-block: 1.65rem; border-top: 1px solid var(--line); }
 .publisher { display: inline-flex; align-items: center; gap: .45rem; }
