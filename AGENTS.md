@@ -23,11 +23,17 @@ Lead the single-column Tooby section with “A Modern Day Tyndale.” and
 the smaller “Don't kill us.” underneath. Set the full excerpt in larger
 reading type. Keep Tyndale's words inset and credit Tooby at the end.
 
-Show the five front-matter pages in order at reading size, in pairs on
-wide screens and singly on phones. Link each to the page viewer. Let the
-pages carry the content in this section and keep the source notes with
-“Reverse engineering authorship.” Put “Anybody else get stuck?” directly
-before “No matter what you believe, We will make you love this book.”
+Render the displayed manuscript pages as full-page WebPs from the dark
+`master.pdf` in the We The Nameless Obsidian vault. Center the title and
+first page of Genesis 1 on their own rows. Between them show both Alphabet
+History pages, both Authors pages, then The Primeval Sources and The Primary
+Sources. Show those pairs side by side on wide screens and singly on phones.
+Link every page to the viewer. The rendered gallery pages came from PDF
+pages 1, 2, 3, 6, 7, 8, 9, and 13. The commentary shows pages 42, 105, 136,
+and 207 in manuscript order.
+Keep the scholarship section and source notes in an HTML comment. Let
+“Anybody else get stuck?” follow the gallery and lead into “No matter what
+you believe, We will make you love this book.”
 Break the second heading after the comma and let each clause wrap on
 phones. Lead that section with the clickable Genesis 15 page. Set “Is it
 YHWH?” in red in the excerpt and follow it with “Don't be silly” on its
