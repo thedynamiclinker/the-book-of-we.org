@@ -9,9 +9,13 @@ their established public paths.
 
 Open with the Bible headline and the full standfirst. Give its two
 sentences a little space and set “without changing it.” in regular
-weight. Give the Tooby excerpt a single reading column with the Tyndale
-quote as its largest type. Credit Tooby after
-the excerpt. Keep the opening free of manuscript art and action links.
+weight. Place the Genesis cover to the right of the opening text and
+fit it to the height and width available on each screen. Keep the
+opening free of manuscript page previews and action links.
+
+Lead the single-column Tooby section with “A Modern Day Tyndale.” and
+the smaller “Don't kill us.” underneath. Set the full excerpt in larger
+reading type. Keep Tyndale's words inset and credit Tooby at the end.
 
 Show the five front-matter pages in order at reading size, in pairs on
 wide screens and singly on phones. Link each to the page viewer. Let the
@@ -23,6 +27,10 @@ phones. Lead that section with the clickable Genesis 15 page. Set “Is it
 YHWH?” in red in the excerpt and follow it with “Don't be silly” on its
 own line. Give the Genesis cover enough room to read in “Get Genesis”
 and let it shrink to fit the column on narrow screens.
+
+After Get Genesis, list the ten top-level books in the order of the
+`\Book` declarations in `the-book-of-we/we-the-nameless`'s `master.tex`.
+Follow the list with Buy Samuel and “I and II Samuel, coming soon.”
 
 ## Hosting
 
