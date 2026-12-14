@@ -150,7 +150,6 @@ p + p { margin-top: 1rem; }
   border-inline-start: 1px solid var(--rust);
   font-family: var(--display);
   font-size: 1.15em;
-  font-style: italic;
   font-weight: var(--root-heading-weight);
 }
 
@@ -159,11 +158,11 @@ p + p { margin-top: 1rem; }
   gap: .1rem;
   margin-block-start: clamp(1.2rem, 2.8vw, 1.85rem);
   color: var(--muted);
-  font-size: .98rem;
+  font-size: clamp(1.08rem, 1.5vw, 1.22rem);
   text-align: end;
 }
 
-.tooby-credit strong { color: var(--ink); }
+.tooby-credit strong { color: var(--ink); font-size: 1.12em; }
 
 .book-section { padding-block: clamp(3rem, 6.2vw, 5.4rem); }
 .section-intro { max-width: 41rem; margin-bottom: clamp(1.5rem, 3vw, 2.35rem); }
@@ -251,7 +250,8 @@ p + p { margin-top: 1rem; }
   margin-block: 1.5rem clamp(2rem, 5vw, 3.4rem);
 }
 
-.featured-note figure { max-width: 28rem; }
+.featured-note-pages { display: grid; gap: 1rem; max-inline-size: 28rem; }
+:is([data-appearance="dev"], [data-appearance="yue"]) .featured-note { align-items: start; }
 .featured-note h3 { margin-top: .4rem; font-size: clamp(2.75rem, 5vw, 5.25rem); }
 .featured-note blockquote {
   margin: 1rem 0;
@@ -264,7 +264,7 @@ p + p { margin-top: 1rem; }
 [data-appearance="dev"] .featured-note-question { color: #ff9690; }
 
 .purchase-cover {
-  inline-size: min(100%, 18rem);
+  inline-size: min(100%, 25rem);
   justify-self: center;
   border: 1px solid var(--line);
   box-shadow: .3rem .4rem .9rem #211e192b;
@@ -314,7 +314,7 @@ p + p { margin-top: 1rem; }
 body:has(.page-viewer[open]) { overflow: hidden; }
 
 .project-section { border-block: 1px solid var(--line); background: var(--wash); }
-.project-grid, .genesis-grid {
+.project-grid, .edition-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
@@ -322,9 +322,8 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   padding-block: clamp(3.4rem, 6.7vw, 6rem);
 }
 
-.project-copy p, .genesis-copy p { max-width: 30rem; font-size: 1.06rem; }
-.project-copy h2 + p, .genesis-copy h2 + p { margin-top: 1.3rem; }
-.reader-questions figcaption { margin-bottom: .75rem; color: var(--muted); font-size: .87rem; font-weight: 650; }
+.project-copy p, .edition-copy p { max-width: 30rem; font-size: 1.06rem; }
+.project-copy h2 + p, .edition-copy h2 + p { margin-top: 1.3rem; }
 .reader-questions ul { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
 .reader-questions li { overflow: hidden; border: 1px solid #d8ccc0; border-radius: .28rem; background: #fff; }
 .reader-questions img { width: 100%; }
@@ -376,17 +375,12 @@ body:has(.page-viewer[open]) { overflow: hidden; }
 
 .volume-list > li::before { content: counter(volume) "."; }
 
-.samuel-announcement h2 {
+.samuel-copy h2 {
   font-size: clamp(2rem, 4.35vw, 4.6rem);
-  text-align: center;
   text-wrap: balance;
 }
 
-.samuel-announcement p {
-  max-inline-size: 58ch;
-  margin: .85rem auto 0;
-  font-size: clamp(1.06rem, 1.8vw, 1.2rem);
-}
+.samuel-copy p { font-size: clamp(1.06rem, 1.8vw, 1.2rem); }
 
 .site-footer { padding-block: 1.65rem; border-top: 1px solid var(--line); }
 .publisher { display: inline-flex; align-items: center; gap: .45rem; }
@@ -402,15 +396,15 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   .appearance-toggle { grid-area: 1 / 2; justify-self: end; }
   .site-nav { gap: .4rem clamp(.52rem, 2.4vw, 1rem); }
   .site-nav a { padding-block: .15rem; }
-  .project-grid, .genesis-grid, .source-grid, .featured-note, .scholarship-detail { grid-template-columns: 1fr; }
-  .featured-note figure { max-width: min(100%, 26rem); }
-  .featured-note > div { grid-row: 1; }
+  .project-grid, .edition-grid, .source-grid, .featured-note, .scholarship-detail { grid-template-columns: 1fr; }
+  .featured-note-pages { max-inline-size: 26rem; }
+  .featured-note-copy { grid-row: 1; }
   .front-matter-grid { grid-template-columns: minmax(0, 1fr); }
   .front-matter-grid > .front-matter-single { inline-size: 100%; }
   .commentary-grid { grid-template-columns: 1fr; gap: 2rem; }
   .commentary-grid figure { width: min(100%, 25rem); }
   .purchase-cover { justify-self: start; }
-  .project-grid, .genesis-grid { padding-block: 2.6rem; }
+  .project-grid, .edition-grid { padding-block: 2.6rem; }
   h2 { text-wrap: wrap; }
   #commentary-title { font-size: clamp(2rem, 6.4vw, 2.7rem); }
 }

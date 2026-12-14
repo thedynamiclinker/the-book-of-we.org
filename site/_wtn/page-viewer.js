@@ -1,3 +1,35 @@
+function followManuscriptAppearance(refreshViewer) {
+  const manuscript = document.querySelector('main[data-master-height]');
+  if (!manuscript) return;
+
+  const root = document.documentElement;
+  const masterOnly = manuscript.querySelectorAll('[data-master-only]');
+  const paired = manuscript.querySelectorAll('a[data-page-order]:not([data-master-only] *)');
+  const pages = Array.from(paired, link => {
+    const thumbnail = link.querySelector('img');
+    const light = link.getAttribute('href');
+    const filename = light.split('/').pop();
+    const dark = `/_wtn/pages/master/${filename}`;
+    return { link, thumbnail, light, dark, lightHeight: thumbnail.getAttribute('height') };
+  });
+
+  function update() {
+    const useMaster = ['dev', 'yue'].includes(root.dataset.appearance);
+    for (const { link, thumbnail, light, dark, lightHeight } of pages) {
+      const path = useMaster ? dark : light;
+      if (link.getAttribute('href') === path) continue;
+      thumbnail.setAttribute('height', useMaster ? manuscript.dataset.masterHeight : lightHeight);
+      thumbnail.src = path;
+      link.href = path;
+    }
+    for (const page of masterOnly) page.hidden = !useMaster;
+    refreshViewer?.();
+  }
+
+  update();
+  new MutationObserver(update).observe(root, { attributeFilter: ['data-appearance'] });
+}
+
 const pageViewer = document.querySelector('#page-viewer');
 
 if (typeof pageViewer?.showModal === 'function') {
@@ -11,20 +43,38 @@ if (typeof pageViewer?.showModal === 'function') {
   let opener;
   let pageIndex;
 
+  function showPageImage(page) {
+    const thumbnail = page.querySelector('img');
+    image.setAttribute('width', thumbnail.getAttribute('width'));
+    image.setAttribute('height', thumbnail.getAttribute('height'));
+    image.alt = thumbnail.alt;
+    image.src = page.href;
+    original.href = page.href;
+  }
+
+  function adjacentPage(step) {
+    for (let index = pageIndex + step; pages[index]; index += step) {
+      if (!pages[index].closest('[hidden]')) return index;
+    }
+    return -1;
+  }
+
+  function updateNavigation() {
+    const focused = document.activeElement;
+    previous.disabled = adjacentPage(-1) === -1;
+    next.disabled = adjacentPage(1) === -1;
+    if (focused === previous && previous.disabled) next.focus();
+    if (focused === next && next.disabled) previous.focus();
+  }
+
   function showPage(index) {
     const page = pages[index];
-    if (!page) return;
+    if (!page || page.closest('[hidden]')) return;
 
     pageIndex = index;
     title.textContent = page.dataset.page;
-    image.alt = page.querySelector('img').alt;
-    image.src = page.href;
-    original.href = page.href;
-    const focused = document.activeElement;
-    previous.disabled = index === 0;
-    next.disabled = index === pages.length - 1;
-    if (focused === previous && previous.disabled) next.focus();
-    if (focused === next && next.disabled) previous.focus();
+    showPageImage(page);
+    updateNavigation();
     pageViewer.scrollTop = 0;
   }
 
@@ -33,7 +83,7 @@ if (typeof pageViewer?.showModal === 'function') {
 
     const link = event.target.closest('a[data-page-order]');
     const index = pages.indexOf(link);
-    if (index === -1) return;
+    if (index === -1 || link.closest('[hidden]')) return;
 
     opener = link;
     showPage(index);
@@ -41,21 +91,36 @@ if (typeof pageViewer?.showModal === 'function') {
     event.preventDefault();
   });
 
-  previous.addEventListener('click', () => showPage(pageIndex - 1));
-  next.addEventListener('click', () => showPage(pageIndex + 1));
+  previous.addEventListener('click', () => showPage(adjacentPage(-1)));
+  next.addEventListener('click', () => showPage(adjacentPage(1)));
   pageViewer.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      showPage(pageIndex - 1);
+      showPage(adjacentPage(-1));
     }
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      showPage(pageIndex + 1);
+      showPage(adjacentPage(1));
     }
   });
 
   pageViewer.addEventListener('close', () => {
-    opener?.focus({ preventScroll: true });
+    const target = opener?.closest('[hidden]') ? pages[pageIndex] : opener;
+    target?.focus({ preventScroll: true });
   });
+
+  followManuscriptAppearance(() => {
+    const page = pages[pageIndex];
+    if (!pageViewer.open || !page) return;
+    if (page.closest('[hidden]')) {
+      const prior = adjacentPage(-1);
+      showPage(prior === -1 ? adjacentPage(1) : prior);
+      return;
+    }
+    if (image.src !== page.href) showPageImage(page);
+    updateNavigation();
+  });
+} else {
+  followManuscriptAppearance();
 }

@@ -21,32 +21,40 @@ with `pdftoppm -x 1500 -y 85 -W 1216 -H 1618 -singlefile -jpeg` from
 
 Lead the single-column Tooby section with “A Modern Day Tyndale.” and
 the smaller “(Don't kill us.)” underneath. Set the full excerpt in larger
-reading type. Set Tyndale's inset a little larger and in italics. Credit
-Tooby at the end.
+reading type. Give Tyndale's inset slightly larger upright type and give
+the Tooby attribution enough size to read easily.
 
-Render the displayed manuscript pages as full-page WebPs from the dark
-`master.pdf` in the We The Nameless Obsidian vault. Center the title and
-first page of Genesis 1 on their own rows. Between them show both Alphabet
-History pages, both Authors pages, then The Primeval Sources and The Primary
-Sources. Show those pairs side by side on wide screens and singly on phones.
-Link every page to the viewer. The rendered gallery pages came from PDF
-pages 1, 2, 3, 6, 7, 8, 9, and 13. The commentary shows pages 42, 105, 136,
-and 207 in manuscript order.
+Render full-page WebPs from the We The Nameless Obsidian vault. Use the
+light `mistress.pdf` in 日 and 明 and the dark `master.pdf` in 月 and 曰.
+Use matching filenames for the light and dark images. The light front
+matter lives in `site/_wtn/pages/mistress/`, the original white commentary
+images in `site/_wtn/pages/`, and all dark pages in `site/_wtn/pages/master/`.
+Keep `main`'s `data-master-height` at the rendered Master height in pixels.
+The front matter uses pages 1, 2, 3, 6, 7, 8, and 9 in both PDFs, then
+Genesis 1 on page 14 in Mistress and page 13 in Master. Center the title
+and Genesis 1 on their own rows. Between them show both Alphabet History
+pages, both Authors pages, then The Primeval Sources and The Primary
+Sources. Show the pairs side by side on wide screens and singly on phones.
+Link each page to the current edition in the viewer. The dark commentary
+shows Master pages 42, 105, 136–137, and 207 in manuscript order. Mark the
+Genesis 15 continuation `data-master-only` so it appears only in 月 and 曰.
 Keep the scholarship section and source notes in an HTML comment. Let
 “Anybody else get stuck?” follow the gallery and lead into “No matter what
 you believe, We will make you love this book.”
 Break the second heading after the comma and let each clause wrap on
 phones. Lead that section with the clickable Genesis 15 page. Set “Is it
 YHWH?” in red in the excerpt and follow it with “Don't be silly” on its
-own line. Give the Genesis cover enough room to read in “Get Genesis”
-and let it shrink to fit the column on narrow screens.
+own line. Put the Genesis and Samuel covers to the right of their text
+at up to 25rem wide. Let them shrink and stack on narrow screens.
 
 After Get Genesis, list the ten top-level books in the order of the
 `\Book` declarations in `the-book-of-we/we-the-nameless`'s `master.tex`.
 Keep a single centered list with left-aligned numbers and titles in
 separate tracks. Number the entries from their list order. Follow the
-list with the centered “Coming Soon: I & II Samuel.” heading and Jason's
-announcement beneath it.
+list with “Coming Soon: I & II Samuel.” and Jason's announcement on the
+left. Build its cover with `make samuel-kdp-hardcover-build
+PRINT_PROCESSING=original` in `we-the-nameless`. Render the hardcover's
+front panel from the generated wrap PDF.
 
 ## Hosting
 
