@@ -7,17 +7,22 @@ their established public paths.
 
 ## Homepage
 
-Open with the Bible headline and the full standfirst. Let the standfirst
-land on “without changing it.” Give the Tooby excerpt a single reading
-column with the Tyndale quote as its largest type. Credit Tooby after
+Open with the Bible headline and the full standfirst. Give its two
+sentences a little space and set “without changing it.” in regular
+weight. Give the Tooby excerpt a single reading column with the Tyndale
+quote as its largest type. Credit Tooby after
 the excerpt. Keep the opening free of manuscript art and action links.
 
 Show the five front-matter pages in order at reading size, in pairs on
 wide screens and singly on phones. Link each to the page viewer. Let the
 pages carry the content in this section and keep the source notes with
 “Reverse engineering authorship.” Put “Anybody else get stuck?” directly
-before “No matter what you believe, We will make you love this book.” and
-lead that section with the clickable Genesis 15 page.
+before “No matter what you believe, We will make you love this book.”
+Break the second heading after the comma and let each clause wrap on
+phones. Lead that section with the clickable Genesis 15 page. Set “Is it
+YHWH?” in red in the excerpt and follow it with “Don't be silly” on its
+own line. Give the Genesis cover enough room to read in “Get Genesis”
+and let it shrink to fit the column on narrow screens.
 
 ## Hosting
 

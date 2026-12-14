@@ -109,10 +109,9 @@ p + p { margin-top: 1rem; }
   text-wrap: pretty;
 }
 
-.standfirst strong {
-  display: inline-block;
-  color: var(--ink);
-  font-weight: 680;
+.standfirst > span {
+  display: block;
+  margin-block-start: .25em;
 }
 
 .tooby-section { color: var(--ink); background: var(--wash); border-block: 1px solid var(--line); }
@@ -221,7 +220,7 @@ p + p { margin-top: 1rem; }
 .scholarship-detail { align-items: start; }
 .scholarship-detail .section-intro { margin-bottom: 0; }
 .commentary-section { background: var(--note-wash); border-block: 1px solid var(--line); }
-#commentary-title { max-inline-size: 24ch; }
+#commentary-title > span { display: block; text-wrap: balance; }
 .featured-note {
   display: grid;
   grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
@@ -239,7 +238,15 @@ p + p { margin-top: 1rem; }
   font: clamp(1.75rem, 2.8vw, 2.45rem)/1.18 var(--display);
 }
 
-.purchase-cover { width: 9rem; justify-self: center; border: 1px solid var(--line); box-shadow: .3rem .4rem .9rem #211e192b; }
+.featured-note-question { color: #a02e2a; }
+[data-appearance="dev"] .featured-note-question { color: #ff9690; }
+
+.purchase-cover {
+  inline-size: min(100%, 18rem);
+  justify-self: center;
+  border: 1px solid var(--line);
+  box-shadow: .3rem .4rem .9rem #211e192b;
+}
 
 .page-viewer {
   width: min(100% - 1.5rem, 57rem);
@@ -336,6 +343,7 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   .purchase-cover { justify-self: start; }
   .project-grid, .genesis-grid { padding-block: 2.6rem; }
   h2 { text-wrap: wrap; }
+  #commentary-title { font-size: clamp(2rem, 6.4vw, 2.7rem); }
 }
 
 .original-note { max-width: 41rem; padding-block: clamp(2.75rem, 6vw, 5rem); }
