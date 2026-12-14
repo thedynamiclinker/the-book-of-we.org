@@ -350,15 +350,29 @@ body:has(.page-viewer[open]) { overflow: hidden; }
 .book-contents h2 { text-align: center; text-wrap: balance; }
 
 .volume-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, max-content);
+  column-gap: .55em;
   inline-size: fit-content;
   max-inline-size: 100%;
   margin-block: clamp(1.15rem, 2.5vw, 1.8rem) 0;
   margin-inline: auto;
-  padding-inline-start: 2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: volume;
   font-size: clamp(1.05rem, 1.75vw, 1.3rem);
   line-height: 1.9;
   text-align: start;
 }
+
+.volume-list > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  counter-increment: volume;
+}
+
+.volume-list > li::before { content: counter(volume) "."; }
 
 .samuel-announcement h2 {
   font-size: clamp(2rem, 4.35vw, 4.6rem);

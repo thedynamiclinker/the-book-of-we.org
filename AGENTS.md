@@ -36,8 +36,9 @@ and let it shrink to fit the column on narrow screens.
 
 After Get Genesis, list the ten top-level books in the order of the
 `\Book` declarations in `the-book-of-we/we-the-nameless`'s `master.tex`.
-Keep a single centered column with left-aligned text. Follow the list
-with the centered “Coming Soon: I & II Samuel.” heading and Jason's
+Keep a single centered list with left-aligned numbers and titles in
+separate tracks. Number the entries from their list order. Follow the
+list with the centered “Coming Soon: I & II Samuel.” heading and Jason's
 announcement beneath it.
 
 ## Hosting
