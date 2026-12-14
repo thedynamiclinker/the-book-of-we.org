@@ -53,8 +53,10 @@ and follow it with “Don't be silly” on its own line. Put the Genesis and
 Samuel covers to the right of their text at up to 25rem wide. Let them
 shrink and stack on narrow screens.
 
-After Get Genesis, list the ten top-level books in the order of the
-`\Book` declarations in `the-book-of-we/we-the-nameless`'s `master.tex`.
+After Get Genesis, use “The Series” for the list of ten top-level books.
+Follow the order of the `\Book` declarations in
+`the-book-of-we/we-the-nameless`'s `master.tex`. Set Genesis in red and
+Exodus through Dudetheyreontome in blue.
 Keep a single centered list with left-aligned numbers and titles in
 separate tracks. Number the entries from their list order. Follow the
 list with “Coming Soon: I & II Samuel.” and Jason's announcement on the
