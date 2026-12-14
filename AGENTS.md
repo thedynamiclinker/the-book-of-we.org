@@ -35,17 +35,20 @@ Genesis 1 on page 14 in Mistress and page 13 in Master. Center the title
 and Genesis 1 on their own rows. Between them show both Alphabet History
 pages, both Authors pages, then The Primeval Sources and The Primary
 Sources. Show the pairs side by side on wide screens and singly on phones.
-Link each page to the current edition in the viewer. The dark commentary
-shows Master pages 42, 105, 136–137, and 207 in manuscript order. Mark the
-Genesis 15 continuation `data-master-only` so it appears only in 月 and 曰.
+Open each image in the viewer on click. Keep the front-matter images free
+of arrow overlays. The dark commentary shows Master pages 42, 105,
+136–137, and 207 in manuscript order. Mark the Genesis 15 continuation
+`data-master-only` so it appears only in 月 and 曰.
 Keep the scholarship section and source notes in an HTML comment. Let
 “Anybody else get stuck?” follow the gallery and lead into “No matter what
 you believe, We will make you love this book.”
 Break the second heading after the comma and let each clause wrap on
-phones. Lead that section with the clickable Genesis 15 page. Set “Is it
-YHWH?” in red in the excerpt and follow it with “Don't be silly” on its
-own line. Put the Genesis and Samuel covers to the right of their text
-at up to 25rem wide. Let them shrink and stack on narrow screens.
+phones. Keep “A big dark terror” smaller than the commentary section's
+heading, with a slightly smaller quotation underneath. Lead that section
+with the clickable Genesis 15 page. Set “Is it YHWH?” in red in the excerpt
+and follow it with “Don't be silly” on its own line. Put the Genesis and
+Samuel covers to the right of their text at up to 25rem wide. Let them
+shrink and stack on narrow screens.
 
 After Get Genesis, list the ten top-level books in the order of the
 `\Book` declarations in `the-book-of-we/we-the-nameless`'s `master.tex`.

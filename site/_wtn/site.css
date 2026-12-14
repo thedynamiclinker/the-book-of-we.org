@@ -208,6 +208,7 @@ p + p { margin-top: 1rem; }
 }
 
 .page-link:hover::after, .page-link:focus-visible::after { color: var(--action-ink); background: var(--action-bg); }
+.front-matter-grid .page-link::after { content: none; }
 .page-link img { width: 100%; border-radius: inherit; }
 .sample-page figcaption { display: grid; gap: .12rem; margin-top: .5rem; font-size: .94rem; }
 .sample-page strong { color: var(--ink); font-size: 1.08rem; }
@@ -240,7 +241,12 @@ p + p { margin-top: 1rem; }
 .scholarship-example + .scholarship-example { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .scholarship-detail { align-items: start; }
 .scholarship-detail .section-intro { margin-bottom: 0; }
-.commentary-section { background: var(--note-wash); border-block: 1px solid var(--line); }
+.commentary-section {
+  --commentary-heading-size: clamp(2.7rem, 4.35vw, 4.6rem);
+  background: var(--note-wash);
+  border-block: 1px solid var(--line);
+}
+#commentary-title { font-size: var(--commentary-heading-size); }
 #commentary-title > span { display: block; text-wrap: balance; }
 .featured-note {
   display: grid;
@@ -252,12 +258,12 @@ p + p { margin-top: 1rem; }
 
 .featured-note-pages { display: grid; gap: 1rem; max-inline-size: 28rem; }
 :is([data-appearance="dev"], [data-appearance="yue"]) .featured-note { align-items: start; }
-.featured-note h3 { margin-top: .4rem; font-size: clamp(2.75rem, 5vw, 5.25rem); }
+.featured-note h3 { margin-top: .4rem; font-size: calc(.85 * var(--commentary-heading-size)); }
 .featured-note blockquote {
   margin: 1rem 0;
   padding: .15rem 0 .15rem 1rem;
   border-inline-start: 2px solid var(--rust);
-  font: clamp(1.75rem, 2.8vw, 2.45rem)/1.18 var(--display);
+  font: clamp(1.55rem, 2.45vw, 2.15rem)/1.18 var(--display);
 }
 
 .featured-note-question { color: #a02e2a; }
@@ -406,7 +412,7 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   .purchase-cover { justify-self: start; }
   .project-grid, .edition-grid { padding-block: 2.6rem; }
   h2 { text-wrap: wrap; }
-  #commentary-title { font-size: clamp(2rem, 6.4vw, 2.7rem); }
+  .commentary-section { --commentary-heading-size: clamp(2rem, 6.4vw, 2.7rem); }
 }
 
 .original-note { max-width: 41rem; padding-block: clamp(2.75rem, 6vw, 5rem); }
