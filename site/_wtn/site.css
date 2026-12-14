@@ -347,17 +347,18 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   border-block-start: 1px solid var(--line);
 }
 
+.book-contents h2 { text-align: center; text-wrap: balance; }
+
 .volume-list {
-  max-inline-size: 34rem;
+  inline-size: fit-content;
+  max-inline-size: 100%;
   margin-block: clamp(1.15rem, 2.5vw, 1.8rem) 0;
+  margin-inline: auto;
   padding-inline-start: 2rem;
-  columns: 2 13rem;
-  column-gap: 2.75rem;
   font-size: clamp(1.05rem, 1.75vw, 1.3rem);
   line-height: 1.9;
+  text-align: start;
 }
-
-.volume-list li { break-inside: avoid; }
 
 .samuel-announcement h2 {
   font-size: clamp(2rem, 4.35vw, 4.6rem);
