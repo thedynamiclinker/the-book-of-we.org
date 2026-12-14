@@ -149,6 +149,8 @@ p + p { margin-top: 1rem; }
   padding-inline-start: clamp(.8rem, 1.6vw, 1.4rem);
   border-inline-start: 1px solid var(--rust);
   font-family: var(--display);
+  font-size: 1.15em;
+  font-style: italic;
   font-weight: var(--root-heading-weight);
 }
 

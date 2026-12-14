@@ -20,8 +20,9 @@ with `pdftoppm -x 1500 -y 85 -W 1216 -H 1618 -singlefile -jpeg` from
 `01-genesis-cover-hardcover-8.25x11-final.pdf` in the publishing archive.
 
 Lead the single-column Tooby section with “A Modern Day Tyndale.” and
-the smaller “Don't kill us.” underneath. Set the full excerpt in larger
-reading type. Keep Tyndale's words inset and credit Tooby at the end.
+the smaller “(Don't kill us.)” underneath. Set the full excerpt in larger
+reading type. Set Tyndale's inset a little larger and in italics. Credit
+Tooby at the end.
 
 Render the displayed manuscript pages as full-page WebPs from the dark
 `master.pdf` in the We The Nameless Obsidian vault. Center the title and
