@@ -13,6 +13,12 @@ weight. Place the Genesis cover to the right of the opening text and
 fit it to the height and width available on each screen. Keep the
 opening free of manuscript page previews and action links.
 
+Use the front panel of the final Genesis 8.25 × 11 KDP hardback wrap
+for the opening thumbnail, Get Genesis, and the social preview. The
+title “Genesis” appears at the bottom. Export the front panel at 144 dpi
+with `pdftoppm -x 1500 -y 85 -W 1216 -H 1618 -singlefile -jpeg` from
+`01-genesis-cover-hardcover-8.25x11-final.pdf` in the publishing archive.
+
 Lead the single-column Tooby section with “A Modern Day Tyndale.” and
 the smaller “Don't kill us.” underneath. Set the full excerpt in larger
 reading type. Keep Tyndale's words inset and credit Tooby at the end.
