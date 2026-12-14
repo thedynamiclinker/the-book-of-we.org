@@ -5,6 +5,22 @@ wordmark at every screen size. Keep the exact Root asset at
 `site/assets/organization-mark.png`. The favicon and publisher mark use
 their established public paths.
 
+## Homepage
+
+Open with the Bible headline and the full standfirst. Let the standfirst
+land on “without changing it.” Give the Tooby excerpt a single reading
+column with the Tyndale quote as its largest type. Credit Tooby after
+the excerpt. Keep the opening free of manuscript art and action links.
+
+Show the five front-matter pages in order at reading size, in pairs on
+wide screens and singly on phones. Link each to the page viewer. Let the
+pages carry the content in this section and keep the source notes with
+“Reverse engineering authorship.” Put “Anybody else get stuck?” directly
+before “No matter what you believe, We will make you love this book.” and
+lead that section with the clickable Genesis 15 page.
+
+## Hosting
+
 Export the committed `site/` tree with Root’s `get websites`. Use
 `cloudflare-build.py` to package the release and test the Worker with
 `node --test test/worker.test.mjs`. Deploy the `.org` binding to the

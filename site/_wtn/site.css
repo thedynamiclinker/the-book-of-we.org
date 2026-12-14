@@ -6,8 +6,6 @@
   --muted: var(--root-muted);
   --line: var(--root-rule);
   --rust: var(--root-accent);
-  --stage: #1c2b38;
-  --cream: #f8efdc;
   --action-bg: var(--root-accent);
   --action-ink: var(--root-on-accent);
   --display: var(--root-heading);
@@ -90,139 +88,79 @@ h2 { font-size: clamp(2.7rem, 4.35vw, 4.6rem); line-height: .99; text-wrap: bala
 h3 { margin: 0; font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1.08; }
 p { color: var(--muted); }
 p + p { margin-top: 1rem; }
-.standfirst { font-size: clamp(1.05rem, 1.35vw, 1.22rem); }
-.text-link { font-weight: 650; }
-.text-link span, .button span { margin-inline-start: .25em; }
 .kicker { color: var(--rust); font-size: .78rem; font-weight: 700; letter-spacing: .105em; text-transform: uppercase; }
 
+.hero, .tooby-feature { max-inline-size: 51rem; }
+
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  padding-block: clamp(2.75rem, 5vw, 4.75rem);
+  padding-block: clamp(2.35rem, 4.6vw, 4.15rem) clamp(2.1rem, 4vw, 3.6rem);
 }
 
-.hero h1 { max-width: 11ch; font-size: clamp(3.7rem, 8.5vw, 8.65rem); }
-.hero-copy .standfirst { max-width: 31rem; margin-top: 1.65rem; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.55rem; margin-top: 1.75rem; }
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: .75rem 1rem;
-  border: 1px solid var(--action-bg);
-  border-radius: var(--root-radius);
-  color: var(--action-ink);
-  background: var(--action-bg);
-  font-weight: 650;
-  text-decoration: none;
+.hero h1 {
+  font-size: clamp(2.6rem, 5.15vw, 4.35rem);
+  line-height: 1;
+  text-wrap: balance;
 }
 
-.button:hover { color: var(--action-bg); background: transparent; }
-.cover-stage {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  width: 100%;
-  border-radius: var(--root-radius);
-  background: radial-gradient(ellipse at 48% 38%, #39495b, var(--stage) 75%);
+.standfirst {
+  margin-block-start: clamp(.9rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.22rem, 2.25vw, 1.82rem);
+  line-height: 1.38;
+  text-wrap: pretty;
 }
 
-.cover-stage::before, .cover-stage::after {
-  position: absolute;
-  z-index: -1;
-  width: min(86%, 27rem);
-  aspect-ratio: 1;
-  border: 1px solid #d4ae7147;
-  border-radius: 50%;
-  content: "";
-}
-
-.cover-stage::after { width: min(76%, 24rem); }
-
-:root[data-appearance="dev"] .cover-stage {
-  background: radial-gradient(ellipse at 48% 38%, #4c3855, #251f31 75%);
-}
-
-:root[data-appearance="yue"] .cover-stage {
-  background: radial-gradient(ellipse at 61% 35%, #514636, #272d27 76%);
-}
-
-/* Wadi el-Hol tracings credited to Bruce Zuckerman and Lynn Swartz Dodd.
-   https://commons.wikimedia.org/wiki/File:Wadi_el-Hol_inscriptions_drawing.jpg */
-:root[data-appearance="yue"] .cover-stage::before {
-  inset: .8rem;
-  width: auto;
-  aspect-ratio: auto;
-  border: 0;
-  border-radius: 0;
-  background: url("wadi-el-hol.jpg") center / 100% auto no-repeat;
-  filter: invert(1) sepia(.85);
-  mix-blend-mode: screen;
-  opacity: .38;
-}
-
-:root[data-appearance="yue"] .cover-stage::after { border-color: #d4ae7125; }
-
-.cover-stage a {
-  width: 49%;
-  max-width: 15.4rem;
-  margin: 1.8rem;
-  border: 1px solid #bf986c65;
-  color: var(--cream);
-  box-shadow: 9px 12px 28px #06161080, 2px 3px #806647, 5px 3px #141b16;
-}
-
-.manuscript-cover {
-  align-content: center;
-  gap: 1.15rem;
-  padding: clamp(1.55rem, 3vw, 2.85rem) 1rem 1.25rem;
-  aspect-ratio: auto;
-}
-
-.manuscript-cover a {
-  width: min(74%, 21.5rem);
-  max-width: none;
-  margin: 0;
-}
-
-.manuscript-cover figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: .55rem;
-  width: min(74%, 21.5rem);
-  color: var(--cream);
-  font-size: .85rem;
+.standfirst strong {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 680;
 }
 
 .tooby-section { color: var(--ink); background: var(--wash); border-block: 1px solid var(--line); }
-.tooby-feature {
-  display: grid;
-  grid-template-columns: minmax(0, .7fr) minmax(0, 1.6fr);
-  gap: clamp(1.5rem, 6vw, 5rem);
-  padding-block: clamp(2.65rem, 6vw, 5.25rem);
-}
+.tooby-feature { padding-block: clamp(2.1rem, 4.25vw, 3.65rem); }
 
 .tooby-feature p { color: inherit; }
-.tooby-feature figcaption p { margin-block: .55rem; }
-.tooby-feature blockquote { max-width: 46rem; margin: 0; color: var(--muted); font-size: clamp(1.025rem, 1.25vw, 1.125rem); }
+.tooby-feature blockquote {
+  margin: 0;
+  font-size: clamp(1.13rem, 1.5vw, 1.38rem);
+  line-height: 1.6;
+}
+
 .tooby-feature .tyndale-quote {
-  margin-block: clamp(1.5rem, 2.5vw, 2rem);
-  padding-inline-start: 1rem;
+  margin-block: clamp(1.35rem, 2.5vw, 1.85rem);
+  padding-inline-start: clamp(.8rem, 1.6vw, 1.4rem);
   border-inline-start: 1px solid var(--rust);
   color: var(--ink);
-  font: clamp(1.65rem, 2.6vw, 2.5rem)/1.13 var(--display);
+  font: var(--root-heading-weight) clamp(1.7rem, 2.7vw, 2.65rem)/1.14 var(--display);
 }
+
+.tooby-credit {
+  display: grid;
+  gap: .1rem;
+  margin-block-start: clamp(1.2rem, 2.8vw, 1.85rem);
+  color: var(--muted);
+  font-size: .98rem;
+  text-align: end;
+}
+
+.tooby-credit strong { color: var(--ink); }
 
 .book-section { padding-block: clamp(3rem, 6.2vw, 5.4rem); }
 .section-intro { max-width: 41rem; margin-bottom: clamp(1.5rem, 3vw, 2.35rem); }
 .section-intro p { margin-top: .9rem; font-size: 1.07rem; }
 .section-intro h2 { text-wrap: wrap; }
 .page-grid { display: grid; gap: clamp(1rem, 2.4vw, 1.8rem); }
-.front-matter-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.front-matter-grid {
+  --spread-gap: clamp(1rem, 2.7vw, 2rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spread-gap);
+}
+
+.front-matter-grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: calc((100% - var(--spread-gap)) / 2);
+}
+
 .commentary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .page-link {
@@ -283,6 +221,7 @@ p + p { margin-top: 1rem; }
 .scholarship-detail { align-items: start; }
 .scholarship-detail .section-intro { margin-bottom: 0; }
 .commentary-section { background: var(--note-wash); border-block: 1px solid var(--line); }
+#commentary-title { max-inline-size: 24ch; }
 .featured-note {
   display: grid;
   grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
@@ -291,7 +230,7 @@ p + p { margin-top: 1rem; }
   margin-block: 1.5rem clamp(2rem, 5vw, 3.4rem);
 }
 
-.featured-note figure { max-width: 22rem; }
+.featured-note figure { max-width: 28rem; }
 .featured-note h3 { margin-top: .4rem; font-size: clamp(2.75rem, 5vw, 5.25rem); }
 .featured-note blockquote {
   margin: 1rem 0;
@@ -379,11 +318,6 @@ body:has(.page-viewer[open]) { overflow: hidden; }
 .publisher { display: inline-flex; align-items: center; gap: .45rem; }
 .publisher .press-mark { width: 1.35rem; height: 1.35rem; }
 
-@media (max-width: 55rem) {
-  .hero { gap: 1.85rem; }
-  .front-matter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 @media (max-width: 42rem) {
   .shell { width: calc(100% - 2.25rem); }
   .footer-inner { flex-wrap: wrap; }
@@ -392,15 +326,11 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   .appearance-toggle { grid-area: 1 / 2; justify-self: end; }
   .site-nav { gap: .4rem clamp(.52rem, 2.4vw, 1rem); }
   .site-nav a { padding-block: .15rem; }
-  .hero, .project-grid, .genesis-grid, .tooby-feature, .source-grid, .featured-note, .scholarship-detail { grid-template-columns: 1fr; }
-  .hero { padding-top: 2.2rem; }
-  .hero h1 { font-size: clamp(3.25rem, 13.5vw, 5.9rem); }
-  .hero-copy .standfirst { margin-top: 1rem; }
-  .hero-actions { margin-top: 1.15rem; }
-  .manuscript-cover a, .manuscript-cover figcaption { width: min(80%, 19rem); }
-  .featured-note figure { max-width: min(100%, 20rem); }
+  .project-grid, .genesis-grid, .source-grid, .featured-note, .scholarship-detail { grid-template-columns: 1fr; }
+  .featured-note figure { max-width: min(100%, 26rem); }
   .featured-note > div { grid-row: 1; }
-  .front-matter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .front-matter-grid { grid-template-columns: minmax(0, 1fr); }
+  .front-matter-grid > :last-child:nth-child(odd) { inline-size: 100%; }
   .commentary-grid { grid-template-columns: 1fr; gap: 2rem; }
   .commentary-grid figure { width: min(100%, 25rem); }
   .purchase-cover { justify-self: start; }
